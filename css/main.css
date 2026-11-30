@@ -994,3 +994,7 @@ body::after {
 html, body { overflow-x: clip; }
 .contact__details li > *, .footer__contact a, .legal a { min-width: 0; overflow-wrap: anywhere; }
 .tag__stamp { max-width: calc(100% - 24px); overflow-wrap: anywhere; }
+
+/* v67: SEO pass */
+.hero__title .hero__kicker { display: flex; width: fit-content; margin-inline: auto; max-width: 100%; font-family: var(--font); font-stretch: 100%; font-size: .95rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--soft); }
+.explorer__more { display: inline-block; margin-bottom: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }

@@ -7,7 +7,7 @@
     },
     {
       "source": "/%D7%A2%D7%96%D7%A8%D7%99%D7%9D-%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D",
-      "destination": "/#materials",
+      "destination": "/sewing-thread",
       "permanent": true
     },
     {
@@ -22,17 +22,17 @@
     },
     {
       "source": "/%D7%A9%D7%A7%D7%99-%D7%A2%D7%A0%D7%A7",
-      "destination": "/#products",
+      "destination": "/big-bag",
       "permanent": true
     },
     {
       "source": "/%D7%A9%D7%A7%D7%99-%D7%A4%D7%95%D7%9C%D7%99%D7%A4%D7%A8%D7%95%D7%A4%D7%99%D7%9C%D7%9F-2",
-      "destination": "/#products",
+      "destination": "/pp-woven-bags",
       "permanent": true
     },
     {
       "source": "/%D7%A9%D7%A7%D7%99-%D7%A4%D7%97%D7%9D",
-      "destination": "/#products",
+      "destination": "/charcoal-bags",
       "permanent": true
     },
     {
@@ -46,5 +46,6 @@
       "permanent": true
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "cleanUrls": true
 }

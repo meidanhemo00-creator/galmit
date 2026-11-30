@@ -11,27 +11,27 @@
   /* ---------- Category data (verified against galmit.co.il) ---------- */
   const CATEGORIES = {
     bulk: {
-      name: 'ביג בג', tag: 'FIBC · BIG BAG', cta: 'ביג בג',
+      page: '/big-bag', name: 'ביג בג', tag: 'FIBC · BIG BAG', cta: 'ביג בג',
       desc: 'ביג בג (שקי ענק) לאריזה ולשינוע של חומרים בכמויות גדולות. כל שק נבנה לפי מה שאתם צריכים, עד רמת התפר העליון.',
       opts: ['מידה ומבנה בהתאמה אישית', 'עם או בלי פיות מילוי וריקון', 'בד לבן או בד בצבע', 'פוליפרופילן ארוג ולא ממוחזר, עם אפשרות ל-UV', 'הדפסה איכותית על השק']
     },
     valve: {
-      name: 'שקי פייה', tag: 'VALVE BAG', cta: 'שקי פייה',
+      page: '/valve-bags', name: 'שקי פייה', tag: 'VALVE BAG', cta: 'שקי פייה',
       desc: 'שקי פייה (VALVE) למילוי מהיר ונקי במכונה, במגוון מידות.',
       opts: ['תחתית מרובעת שעומדת יציב על המשטח', 'בד ארוג לא ממוחזר', 'הדפסה איכותית, עם אפשרות ללמינציה']
     },
     pp: {
-      name: 'שקי פוליפרופילן', tag: 'PP WOVEN SACK', cta: 'שקי פוליפרופילן',
+      page: '/pp-woven-bags', name: 'שקי פוליפרופילן', tag: 'PP WOVEN SACK', cta: 'שקי פוליפרופילן',
       desc: 'שקים ארוגים מפוליפרופילן לאריזה ולשינוע של חומרים בכמויות קטנות יותר.',
       opts: ['מגוון מידות לפי צורכי הלקוח', 'מגוון משקלים', 'בד פוליפרופילן ארוג', 'אפשרות ללמינציה מודפסת, למראה חד וצבעוני']
     },
     coal: {
-      name: 'שקי פחם', tag: 'CHARCOAL BAG', cta: 'שקי פחם',
+      page: '/charcoal-bags', name: 'שקי פחם', tag: 'CHARCOAL BAG', cta: 'שקי פחם',
       desc: 'שקי פחם במגוון מידות, למשקלים שונים, זמינים במלאי השוטף.',
       opts: ['ידית אחיזה בשקים עד 4 ק״ג', 'גרפיקה בעיצוב אישי, בלי עלות', 'מגוון מידות במלאי']
     },
     thread: {
-      name: 'חוטי תפירה', tag: 'SEWING THREAD', cta: 'חוטי תפירה',
+      page: '/sewing-thread', name: 'חוטי תפירה', tag: 'SEWING THREAD', cta: 'חוטי תפירה',
       desc: 'חוטי פוליאתילן לתפירת שקים, למכונות ידניות ואוטומטיות.',
       opts: ['מגוון משקלים במלאי', 'צבעים שונים לפי הזמנה']
     }
@@ -169,6 +169,8 @@
     $('[data-field="name"]', info).textContent = c.name;
     $('[data-field="desc"]', info).textContent = c.desc;
     $('[data-field="cta"]', info).textContent = c.cta;
+    $('[data-field="page"]', info).href = c.page;
+    $('[data-field="pname"]', info).textContent = c.name;
     const ul = $('[data-field="opts"]', info);
     ul.replaceChildren(...c.opts.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
   };
@@ -532,7 +534,7 @@
   /* ---------- Contact form: validate + send (FormSubmit) ---------- */
   const formStatus = $('[data-form-status]', form);
   const submitBtn = $('[data-submit]', form);
-  const fields = { name: $('#f-name'), phone: $('#f-phone'), company: $('#f-company'), need: fNeed };
+  const fields = { name: $('#f-name'), phone: $('#f-phone'), company: $('#f-company'), qty: $('#f-qty'), need: fNeed };
   let attempted = false;
 
   const setErr = (key, msg) => {
@@ -558,7 +560,7 @@
     if (first) { formStatus.textContent = ''; fields[first].focus(); return; }
     if (form.elements._honey.value) return;
     const v = (k) => fields[k].value.trim();
-    const data = { name: v('name'), phone: v('phone'), company: v('company'), message: v('need') };
+    const data = { name: v('name'), phone: v('phone'), company: v('company'), qty: v('qty'), message: v('need') };
     submitBtn.disabled = true;
     submitBtn.textContent = 'שולחים...';
     formStatus.textContent = '';
@@ -572,7 +574,7 @@
       body: JSON.stringify({
         _subject: `פנייה מהאתר: ${data.name}${data.company ? ` · ${data.company}` : ''}`,
         _template: 'table', _captcha: 'false',
-        'שם': data.name, 'טלפון': data.phone, 'חברה': data.company || '-', 'מה אורזים': data.message || '-'
+        'שם': data.name, 'טלפון': data.phone, 'חברה': data.company || '-', 'כמות חודשית': data.qty || '-', 'מה אורזים': data.message || '-'
       })
     });
     try {
