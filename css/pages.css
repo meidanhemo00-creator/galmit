@@ -101,3 +101,25 @@
 }
 .pg-hero__art, .pg-rel, .pg-body { --i-r: var(--cream); --i-l: var(--paper); --i-t: var(--cream); --i-wood: var(--paper); --i-gap: var(--ink); --accent: var(--brown); }
 .pg-top ul, .pg-crumbs ol, .pg-uses, .pg-rel__list, .pg-foot ul, .pg-steps { list-style: none; padding: 0; }
+
+/* guides + industries */
+.pg-hero--text h1 { max-width: 20ch; }
+.pg-kicker { font-weight: 700; color: var(--soft); margin-bottom: 12px; letter-spacing: .02em; }
+.pg-clients { margin-top: 18px; padding-inline-start: 14px; border-inline-start: 2px solid var(--cream); color: var(--cream); font-weight: 600; max-width: 60ch; }
+.pg-article h2 { font-family: var(--display); font-stretch: 85%; font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1.2; margin: 2rem 0 .8rem; }
+.pg-article > h2:first-child { margin-top: 0; }
+.pg-article p, .pg-article li { font-size: 1.1rem; line-height: 1.75; }
+.pg-article p + p { margin-top: .8rem; }
+.pg-article ul:not(.pg-rel__list):not(.pg-links) { list-style: disc; padding-inline-start: 1.3rem; display: grid; gap: .45rem; }
+.pg-article .pg-sec { margin-top: 2rem; border-top: 1px solid rgba(31,26,22,.12); }
+.pg-links { list-style: none; padding: 0; display: grid; gap: 10px; }
+.pg-links a { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.pg-guides { padding-block: clamp(40px, 6vw, 72px); }
+.pg-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.pg-card { display: grid; gap: 8px; height: 100%; padding: 22px; background: var(--cream); border: 1px solid rgba(31,26,22,.12); border-radius: 6px; text-decoration: none; transition: border-color .2s; }
+.pg-card:hover { border-color: var(--brown); }
+.pg-card__k { font-size: .85rem; font-weight: 700; color: var(--brown); }
+.pg-card__t { font-family: var(--display); font-stretch: 85%; font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
+.pg-card__d { color: rgba(31,26,22,.75); line-height: 1.6; }
+.pg-foot__grid { grid-template-columns: 1.1fr 1fr 1fr 1fr; }
+@media (max-width: 900px) { .pg-foot__grid { grid-template-columns: 1fr; } }

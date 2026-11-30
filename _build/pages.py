@@ -10,9 +10,10 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, '_build'))
 from legal_content import ACC, PRIV  # noqa: E402
+from content import GUIDES, INDUSTRIES  # noqa: E402
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '67'
+CSS_V = '68'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -220,6 +221,7 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
       <ul>
         <li><a href="/#products">מוצרים</a></li>
         <li><a href="/printing">הדפסה ועיצוב</a></li>
+        <li><a href="/guides">מדריכים</a></li>
         <li><a href="/#finder">התאמת פתרון</a></li>
         <li><a href="/#faq">שאלות</a></li>
       </ul>
@@ -235,12 +237,14 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
 
 def foot():
     prods = ''.join(f'<li><a href="/{p["slug"]}">{p["short"]}</a></li>' for p in PRODUCTS)
+    more = ''.join(f'<li><a href="/{p["slug"]}">{p["short"]}</a></li>' for p in INDUSTRIES + GUIDES)
     return f'''<footer class="pg-foot">
   <div class="wrap pg-foot__grid">
     <div>
       <span class="logo logo--tagline" role="img" aria-label="חמו גלמית בע״מ, חושבים מחוץ לקופסה"></span>
     </div>
     <nav aria-label="מוצרים"><p class="pg-foot__h">מוצרים</p><ul>{prods}</ul></nav>
+    <nav aria-label="מדריכים ותעשיות"><p class="pg-foot__h">מדריכים ותעשיות</p><ul>{more}</ul></nav>
     <div>
       <p class="pg-foot__h">יצירת קשר</p>
       <ul>
@@ -348,9 +352,115 @@ def simple_page(slug, title, desc, h1, inner, robots='index, follow', canonical=
     open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html)
 
 
+ALL = {}
+
+
+def title_of(slug):
+    for coll in (PRODUCTS, GUIDES, INDUSTRIES):
+        for x in coll:
+            if x['slug'] == slug:
+                return x['short']
+    return slug
+
+
+def article_page(a, kind):
+    path = '/' + a['slug']
+    is_guide = kind == 'guide'
+    wa = WA + quote(f'היי עמית, הגעתי מהאתר של חמו גלמית, מהעמוד "{a["short"]}".')
+    trail = [('דף הבית', '/'), ('מדריכים', '/guides') if is_guide else ('תעשיות', None), (a['short'], None)]
+    if not is_guide:
+        trail = [('דף הבית', '/'), (a['short'], None)]
+    crumbs_html, crumbs_ld = crumbs(trail)
+    ld = [crumbs_ld]
+    if is_guide:
+        ld.append({"@context": "https://schema.org", "@type": "Article", "headline": a['h1'], "description": a['desc'],
+                   "inLanguage": "he", "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": SITE + path,
+                   "image": SITE + "/assets/brand/og.jpg", "author": {"@type": "Organization", "name": "חמו גלמית בע״מ", "url": SITE + "/"},
+                   "publisher": {"@type": "Organization", "name": "חמו גלמית בע״מ", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/logo.png"}}})
+    else:
+        ld.append({"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path, "url": SITE + path,
+                   "name": a['h1'], "description": a['desc'], "inLanguage": "he", "publisher": ORG})
+    prods = ''
+    if a.get('products'):
+        prods = '<section class="pg-sec" aria-labelledby="prod-h"><h2 id="prod-h">המוצרים שמתאימים</h2><ul class="pg-rel__list">' + ''.join(
+            f'<li><a class="pg-rel" href="/{p["slug"]}"><span class="pg-rel__img" aria-hidden="true">{svg(p["tile"])}</span><span>{p["short"]}</span></a></li>'
+            for p in PRODUCTS if p['slug'] in a['products']) + '</ul></section>'
+    clients = f'<p class="pg-clients">{a["clients"]}</p>' if a.get('clients') else ''
+    rel = ''.join(f'<li><a href="/{r}">{title_of(r)}</a></li>' for r in a.get('related', []))
+    html = head(a['title'], a['desc'], path, ld) + f'''<main id="main">
+<section class="pg-hero pg-hero--text">
+  <div class="wrap">
+    {crumbs_html}
+    <p class="pg-kicker">{'מדריך' if is_guide else 'פתרונות לפי תעשייה'}</p>
+    <h1>{a['h1']}</h1>
+    <p class="pg-lead">{a['lead']}</p>
+    {clients}
+  </div>
+</section>
+<div class="wrap pg-body pg-article">
+{a['body']}
+{prods}
+<section class="pg-sec" aria-labelledby="more-h"><h2 id="more-h">כדאי לקרוא גם</h2><ul class="pg-links">{rel}</ul></section>
+</div>
+<section class="pg-band" aria-labelledby="band-h">
+  <div class="wrap pg-band__in">
+    <div>
+      <h2 id="band-h">ספרו לנו מה אתם אורזים.</h2>
+      <p>נחזור אליכם עם הצעת מחיר, כיוון ואפשרויות התאמה.</p>
+    </div>
+    <div class="pg-cta">
+      <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ לעמית</a>
+      <a class="btn pg-btn--ghost" href="{PHONE_HREF}">חייגו <bdi dir="ltr">{PHONE}</bdi></a>
+    </div>
+  </div>
+</section>
+</main>
+''' + foot()
+    out = os.path.join(ROOT, a['slug'] + '.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(html)
+
+
+def guides_index():
+    items = ''.join(f'<li><a class="pg-card" href="/{g["slug"]}"><span class="pg-card__k">מדריך</span><span class="pg-card__t">{g["h1"]}</span><span class="pg-card__d">{g["desc"]}</span></a></li>' for g in GUIDES)
+    items += ''.join(f'<li><a class="pg-card" href="/{g["slug"]}"><span class="pg-card__k">תעשייה</span><span class="pg-card__t">{g["h1"]}</span><span class="pg-card__d">{g["desc"]}</span></a></li>' for g in INDUSTRIES)
+    crumbs_html, crumbs_ld = crumbs([('דף הבית', '/'), ('מדריכים', None)])
+    html = head('מדריכים לאריזה תעשייתית: ביג בג, שקי פייה והדפסה | חמו גלמית',
+                'מדריכים קצרים לבחירת אריזה תעשייתית: איך בוחרים ביג בג, מה זה שק פייה, מה משפיע על המחיר ואיך לתכנן הדפסה על שק.',
+                '/guides', [crumbs_ld]) + f'''<main id="main">
+<section class="pg-hero pg-hero--text">
+  <div class="wrap">
+    {crumbs_html}
+    <h1>מדריכים לאריזה תעשייתית</h1>
+    <p class="pg-lead">תשובות קצרות וברורות לשאלות שעולות לפני שמזמינים אריזה: איזה שק מתאים, ממה הוא בנוי ומה משפיע על המחיר.</p>
+  </div>
+</section>
+<div class="wrap pg-guides"><ul class="pg-cards">{items}</ul></div>
+</main>
+''' + foot()
+    os.makedirs(os.path.join(ROOT, 'guides'), exist_ok=True)
+    open(os.path.join(ROOT, 'guides.html'), 'w', encoding='utf-8').write(html)
+
+
+def llms_txt():
+    L = ['# חמו גלמית בע״מ (Hemo Galmit Packaging)', '',
+         '> ייצור, ייבוא ושיווק של אריזות לתעשייה בישראל, למעלה מ-25 שנה: ביג בג (שקי ענק FIBC), שקי פייה (Valve), שקי פוליפרופילן ארוג, שקי פחם וחוטי תפירה. התאמה אישית של מידה, מבנה, פיות, צבע והדפסה, ועיצוב גרפי לשק בחינם. הזמנה דחופה? מדפיסים בארץ.', '',
+         f'- טלפון: {PHONE}', f'- אימייל: {MAIL}', '- וואטסאפ (עמית): 052-222-7856', '- מיקום: אזור התעשייה באר טוביה', '',
+         '## מוצרים'] + [f'- [{p["h1"]}]({SITE}/{p["slug"]}): {p["desc"]}' for p in PRODUCTS] + ['', '## מדריכים'] + \
+        [f'- [{g["h1"]}]({SITE}/{g["slug"]}): {g["desc"]}' for g in GUIDES] + ['', '## תעשיות'] + \
+        [f'- [{g["h1"]}]({SITE}/{g["slug"]}): {g["desc"]}' for g in INDUSTRIES] + ['']
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L))
+
+
 def main():
     for p in PRODUCTS:
         product_page(p)
+    for g in GUIDES:
+        article_page(g, 'guide')
+    for g in INDUSTRIES:
+        article_page(g, 'industry')
+    guides_index()
+    llms_txt()
     simple_page('accessibility', 'הצהרת נגישות',
                 'הצהרת הנגישות של אתר חמו גלמית: התאמה לתקן הישראלי ת״י 5568 ברמה AA, מה הותאם באתר ופרטים לפניות בנושא נגישות.',
                 'הצהרת נגישות', '    <p class="updated">עודכן לאחרונה: 30 בנובמבר 2026</p>\n' + ACC)
@@ -363,7 +473,7 @@ def main():
     <ul>{links}</ul>
     <p>או פשוט להתקשר: <a href="{PHONE_HREF}"><bdi dir="ltr">{PHONE}</bdi></a></p>''', robots='noindex, follow')
 
-    urls = [('/', '1.0')] + [('/' + p['slug'], '0.8') for p in PRODUCTS] + [('/accessibility', '0.2'), ('/privacy', '0.2')]
+    urls = [('/', '1.0')] + [('/' + p['slug'], '0.8') for p in PRODUCTS] + [('/guides', '0.6')] + [('/' + g['slug'], '0.7') for g in INDUSTRIES + GUIDES] + [('/accessibility', '0.2'), ('/privacy', '0.2')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
