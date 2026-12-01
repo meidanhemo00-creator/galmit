@@ -325,3 +325,66 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 .explorer__tabs { flex-direction: row !important; align-items: center; }
 .marquee .clients__list img { height: 34px; }
 .marquee .clients__list { gap: 80px; padding-inline-end: 80px; }
+
+/* v2h: minimal outline buttons, glass for light ones, gradient dark sections */
+.btn, .pg-btn, .pg-btn--ghost, .btn--primary, .btn--light, .btn--line, .btn--ghost,
+.hero .btn--primary, .section--deep .btn--primary, .section--ink .btn--primary, .explorer__info .btn--light, .site-header .btn--light, .pg-top .pg-btn, .pg-hero .pg-btn {
+  --b-bg: transparent; --b-fg: var(--ink); --b-bd: rgba(42,31,24,.55);
+  background: transparent !important; color: var(--ink) !important; border: 1px solid rgba(42,31,24,.55) !important;
+  min-height: 0 !important; padding: .62em 1.3em !important; font-size: .95rem !important; font-weight: 400 !important;
+  width: auto !important; flex: 0 0 auto !important; border-radius: 999px !important; box-shadow: none !important;
+}
+.btn:hover, .pg-btn:hover, .btn--primary:hover, .btn--light:hover, .hero .btn--primary:hover, .pg-top .pg-btn:hover, .pg-hero .pg-btn:hover {
+  background: rgba(255,255,255,.45) !important; border-color: var(--ink) !important; color: var(--ink) !important;
+}
+.btn--line, .btn--text { border-color: transparent !important; padding-inline: .2em !important; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.btn--line:hover, .btn--text:hover { background: transparent !important; border-color: transparent !important; }
+.btn[disabled], .btn:disabled { opacity: .45; }
+
+/* buttons on dark: light stroke, glass on hover */
+.section--ink .btn, .section--deep .btn, .site-footer .btn, .pg-band .pg-btn, .pg-band .pg-btn--ghost, .pg-foot .btn {
+  color: #f6f1ec !important; border-color: rgba(246,241,236,.55) !important; background: rgba(255,255,255,.04) !important;
+}
+.section--ink .btn:hover, .section--deep .btn:hover, .pg-band .pg-btn:hover, .pg-band .pg-btn--ghost:hover {
+  background: rgba(255,255,255,.14) !important; border-color: #fff !important; color: #fff !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+/* the white card inside the dark products section keeps dark strokes */
+.explorer__info .btn { color: var(--ink) !important; border-color: rgba(42,31,24,.55) !important; background: transparent !important; }
+
+/* glass for every light pill / white control */
+.eyebrow, .hero__title .hero__kicker, .hero__vbtn, .explorer__tabs [role="tab"][aria-selected="true"], .chip span, .finder .chip input:checked + span {
+  background: rgba(255,255,255,.38) !important; border: 1px solid rgba(255,255,255,.7) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 8px 24px -16px rgba(42,31,24,.35);
+}
+.section--ink .eyebrow, .section--deep .eyebrow, .products .explorer__tabs [role="tab"][aria-selected="true"], .finder .chip span {
+  background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.35) !important; color: #fff !important;
+}
+.finder .chip input:checked + span { background: rgba(255,255,255,.24) !important; border-color: rgba(255,255,255,.8) !important; color: #fff !important; }
+.explorer__tabs [role="tab"] { color: rgba(246,241,236,.8); }
+
+/* dark sections as gradients, never a flat block */
+.section--ink, .products.section--ink { background: linear-gradient(170deg, #2a1f18 0%, #3d2f25 55%, #5b4a3d 100%) !important; }
+.section--deep, .finder.section--deep { background: linear-gradient(190deg, #5b4a3d 0%, #3d2f25 45%, #2a1f18 100%) !important; }
+.site-footer, .pg-foot { background: linear-gradient(180deg, #3d2f25 0%, #2a1f18 100%) !important; }
+.pg-band { background: linear-gradient(160deg, #2a1f18 0%, #4a3b30 100%) !important; }
+.hero__photo .hero__facts { background: rgba(42,31,24,.42) !important; -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.band__cap { background: rgba(42,31,24,.42) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.18); }
+
+/* never stretch buttons */
+.hero__actions, .pg-cta, .finder__end, .finder__nav, .mobile-menu__foot { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.contact__submit { display: flex !important; margin-inline: auto; }
+.action-bar { justify-content: center; gap: 10px; background: rgba(255,255,255,.4) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.7); }
+.action-bar .btn { flex: 0 0 auto !important; }
+@media (max-width: 759px) {
+  .hero__actions { display: flex !important; }
+  .hero__photo .hero__facts { background: rgba(42,31,24,.55) !important; }
+}
+@media (max-width: 759px) {
+  .hero .hero__actions { flex-direction: row !important; align-items: center !important; justify-content: center; }
+  .hero__photo .hero__facts { background: linear-gradient(170deg, #3d2f25, #2a1f18) !important; }
+}
+.hero__photo .hero__facts { background: rgba(42,31,24,.62) !important; }
+.hero__photo .hero__facts { background: rgba(42,31,24,.74) !important; }
+.hero__photo .hero__facts dd { color: #fff !important; }
