@@ -13,7 +13,7 @@ from legal_content import ACC, PRIV  # noqa: E402
 from content import GUIDES, INDUSTRIES  # noqa: E402
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '68'
+CSS_V = '69'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -33,7 +33,7 @@ def svg(name, strip=False):
 
 
 PRODUCTS = [
-    dict(slug='big-bag', key='bulk', short='ביג בג', tile='tile-bulk', art='bulk', strip=True,
+    dict(slug='big-bag', photos=['faran-loader', 'alman-sand-rows', 'faran-forklift'], key='bulk', short='ביג בג', tile='tile-bulk', art='bulk', strip=True,
          title='ביג בג: שקי ענק לתעשייה בהתאמה אישית | חמו גלמית',
          h1='ביג בג (שקי ענק FIBC) בהתאמה אישית',
          desc='ביג בג (שקי ענק FIBC) לאריזה ולשינוע של חומרים בתפזורת. מידה, מבנה, פיות מילוי וריקון, בד לבן או בצבע, UV והדפסה. עיצוב גרפי בחינם.',
@@ -82,7 +82,7 @@ PRODUCTS = [
               ('מה זו למינציה?', 'שכבת ציפוי מודפסת על השק. היא נותנת לגרפיקה מראה חד, צבעוני ובולט, ומתאימה כשהשק נמכר או מוצג ללקוח הסופי.'),
               ('באילו מידות יש שקי פייה?', 'שקי הפייה מגיעים במגוון מידות. ספרו לנו כמה ממלאים בכל שק ובאיזו מכונה, ונתאים את המידה.')]),
 
-    dict(slug='pp-woven-bags', key='pp', short='שקי פוליפרופילן', tile='tile-pp', art='pp',
+    dict(slug='pp-woven-bags', photos=['faran-sacks', 'faran-pair'], key='pp', short='שקי פוליפרופילן', tile='tile-pp', art='pp',
          title='שקי פוליפרופילן ארוג (שקי רפיה) בכל גודל | חמו גלמית',
          h1='שקי פוליפרופילן ארוג',
          desc='שקי פוליפרופילן ארוג (שקי רפיה, שקי PP) במגוון מידות ומשקלים, לתבואה, מספוא, זרעים, חול וסוכר. הדפסה איכותית ואפשרות ללמינציה מודפסת.',
@@ -144,7 +144,7 @@ PRODUCTS = [
               ('אפשר להזמין חוט בצבע?', 'כן, צבעים שונים לפי הזמנה. צבע חוט שונה עוזר לפעמים להבחין בין מוצרים בקו.'),
               ('החוטים קיימים במלאי?', 'כן, חוטי התפירה קיימים במלאי במגוון משקלים.')]),
 
-    dict(slug='printing', key=None, short='הדפסה ועיצוב', tile='tile-bulk', art='print',
+    dict(slug='printing', photos=['alman-closeup', 'faran-pair', 'faran-sacks'], key=None, short='הדפסה ועיצוב', tile='tile-bulk', art='print',
          title='שקים מודפסים עם לוגו ועיצוב גרפי בחינם | חמו גלמית',
          h1='הדפסה על שקים ועיצוב גרפי בחינם',
          desc='שקים מודפסים עם הלוגו שלכם: הדפסה איכותית על ביג בג, שקי פייה ושקי פחם, אפשרות ללמינציה, ועיצוב גרפי בחינם. הזמנה דחופה? מדפיסים כאן בארץ.',
@@ -265,6 +265,31 @@ def foot():
 '''
 
 
+ALMAN = 'אסעד אלמן ברזל וחומרי בניין'
+FARAN = 'א.א פראן, כפר מעיליא'
+FIELD = {
+    'alman-sand-rows': ('שורות של ביג בג לבנים עם ידיות ירוקות, מלאים בחול, מודפסים בלוגו אדום ושחור של אסעד אלמן', 'ביג בג מודפסים, מלאים בחול', ALMAN, '50% 50%'),
+    'alman-closeup': ('ארבעה ביג בג מלאים בחול, הדפסה אדומה ושחורה עם לוגו ומספרי טלפון', 'הדפסה בשני צבעים על ביג בג', ALMAN, '50% 50%'),
+    'alman-gravel': ('ביג בג מודפסים מלאים בחצץ, מסודרים בשורות ליד כביש', 'ביג בג מודפסים, מלאים בחצץ', ALMAN, '50% 60%'),
+    'faran-pair': ('ביג בג ושק קטן באותו עיצוב כחול ושחור של א.א פראן, מלאים בחול', 'ביג בג ושק קטן באותו עיצוב', FARAN, '50% 55%'),
+    'faran-forklift': ('ביג בג מלא בחול תלוי על מזלגות של מלגזה, עם הדפסה כחולה של א.א פראן', 'ביג בג מלא בהרמה על מלגזה', FARAN, '50% 85%'),
+    'faran-loader': ('מלגזה מרימה ביג בג מודפס בחול בעזרת הלולאות', 'הרמה מהלולאות', FARAN, '30% 60%'),
+    'faran-sacks': ('ערימת שקי פוליפרופילן לבנים מלאים, מודפסים בכחול ושחור עם לוגו א.א פראן', 'שקי פוליפרופילן קטנים מודפסים', FARAN, '50% 55%'),
+}
+
+
+def field_html(keys, root='/'):
+    items = ''.join(
+        f'<li><figure><img src="{root}assets/field/{k}-800.webp" srcset="{root}assets/field/{k}-800.webp 800w, {root}assets/field/{k}-1400.webp 1400w" '
+        f'sizes="(max-width: 700px) 100vw, 33vw" alt="{FIELD[k][0]}" loading="lazy" decoding="async" width="800" height="600" style="object-position:{FIELD[k][3]}">'
+        f'<figcaption><b>{FIELD[k][1]}</b><br>{FIELD[k][2]}</figcaption></figure></li>' for k in keys)
+    return f'<ul class="field-grid" role="list">{items}</ul>'
+
+
+def field_section(keys, title='מהשטח: שקים שהדפסנו ללקוחות'):
+    return f'<section class="pg-sec" aria-labelledby="field-h"><h2 id="field-h">{title}</h2>{field_html(keys)}<p class="pg-note">התמונות צולמו אצל הלקוחות ונשלחו אלינו מהשטח.</p></section>\n'
+
+
 def crumbs(items):
     html = '<nav class="pg-crumbs" aria-label="נתיב"><ol>' + ''.join(
         (f'<li><a href="{u}">{n}</a></li>' if u else f'<li aria-current="page">{n}</li>') for n, u in items) + '</ol></nav>'
@@ -317,7 +342,7 @@ def product_page(p):
   </div>
 </section>
 <div class="wrap pg-body">
-{body}<section class="pg-sec pg-faq" aria-labelledby="faq-h"><h2 id="faq-h">שאלות נפוצות על {p['short']}</h2>{faq}</section>
+{body}{field_section(p['photos']) if p.get('photos') else ''}<section class="pg-sec pg-faq" aria-labelledby="faq-h"><h2 id="faq-h">שאלות נפוצות על {p['short']}</h2>{faq}</section>
 </div>
 <section class="pg-band" aria-labelledby="band-h">
   <div class="wrap pg-band__in">
@@ -399,6 +424,7 @@ def article_page(a, kind):
 </section>
 <div class="wrap pg-body pg-article">
 {a['body']}
+{field_section(a['photos']) if a.get('photos') else ''}
 {prods}
 <section class="pg-sec" aria-labelledby="more-h"><h2 id="more-h">כדאי לקרוא גם</h2><ul class="pg-links">{rel}</ul></section>
 </div>

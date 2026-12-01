@@ -998,3 +998,14 @@ html, body { overflow-x: clip; }
 /* v67: SEO pass */
 .hero__title .hero__kicker { display: flex; width: fit-content; margin-inline: auto; max-width: 100%; font-family: var(--font); font-stretch: 100%; font-size: .95rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--soft); }
 .explorer__more { display: inline-block; margin-bottom: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+
+/* v69 field photos (real client bags) */
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(12px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; }
+.field-grid figure { margin: 0; }
+.field-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--paper, #eee); }
+.field-grid figcaption { margin-top: .6em; font-size: .92rem; line-height: 1.45; color: var(--soft); }
+.field-grid figcaption b { color: var(--fg); font-weight: 600; }
+.field { padding-top: clamp(24px, 4vw, 56px); }
+.field .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.field__more { margin-top: 1.4rem; }
+.field__more a { color: var(--fg); text-decoration: underline; text-underline-offset: .2em; }
