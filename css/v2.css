@@ -212,3 +212,28 @@ h1, h2, h3, .display, .hero__title, .hero__title .line, .hero__title .line--thin
   .hero__title { font-size: clamp(2.3rem, 10.5vw, 3rem) !important; }
   .hero__title .hero__kicker { font-size: .82rem; padding: .4em .9em; }
 }
+
+/* v2e: calmer. One gradient (hero), one text colour, no decorative codes */
+.btn, .nav__list a, .eyebrow, .hero__title .hero__kicker, .header-phone, .explorer__more, .chip, .pg-nav a, .pg-phone, .pg-btn, .label, .mono { font-family: var(--font) !important; }
+.cat__name, .explorer__tab-name, .explorer__name, .hero__facts dt { font-family: var(--display); }
+
+.section--warm, .contact.section--warm { background: var(--paper); }
+.section--light2 { background: var(--paper); }
+.pg-hero { background: var(--paper); }
+
+/* decorative numbers / English tags out */
+.eyebrow .mono, .about__index, .about__figure figcaption, .about__facts .mono, .cat .mono, .explorer__tabs .mono, .explorer__tab-tag,
+.band__cap .label, .explorer__count, .explorer__kicker, .mcard .mono, .step .mono, .process .mono, .hero__giant, .mono.label { display: none !important; }
+.eyebrow { background: transparent; border-color: var(--line); }
+.eyebrow::before { background: var(--ink); }
+
+/* logos and partner mark in one tone */
+.clients__list img, .py-logo img { filter: grayscale(1) contrast(1.1); opacity: .72; transition: opacity .3s, filter .3s; }
+.clients__list li:hover img { opacity: 1; }
+.mono, .label { display: none !important; }
+.chip span { gap: 0; }
+.explorer__tabs [role="tab"] { display: flex; align-items: center; }
+.contact__details li { display: flex; grid-template-columns: none; }
+.contact__bg { display: none; }
+.mstage__bg { display: none; }
+.mstage { background: #fff; color: var(--ink); }
