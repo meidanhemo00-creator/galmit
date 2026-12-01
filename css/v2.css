@@ -388,3 +388,95 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 .hero__photo .hero__facts { background: rgba(42,31,24,.62) !important; }
 .hero__photo .hero__facts { background: rgba(42,31,24,.74) !important; }
 .hero__photo .hero__facts dd { color: #fff !important; }
+
+/* ===== v2i: video IS the hero background ===== */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(640px, 100svh); display: flex !important; flex-direction: column; justify-content: center;
+  padding: calc(var(--header-h) + 40px) 0 clamp(150px, 16vw, 190px) !important; background: #2a1f18 !important; color: #fff; }
+.hero__content { position: relative; z-index: 2; }
+.hero__photo { position: absolute !important; inset: 0; z-index: 0; width: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; background: #2a1f18; }
+.hero__photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(42,31,24,.55) 0%, rgba(42,31,24,.28) 30%, rgba(42,31,24,.34) 62%, rgba(42,31,24,.78) 100%); }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; }
+.hero__vbtn { top: auto !important; bottom: clamp(140px, 15vw, 178px); inset-inline-start: var(--gutter) !important; z-index: 3; }
+.hero__photo .hero__facts { position: absolute !important; inset: auto 0 0 0; z-index: 2; width: min(100% - 2 * var(--gutter), var(--wrap)); margin: 0 auto clamp(20px, 3vw, 32px) !important;
+  background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,255,255,.28) !important; border-radius: 18px; overflow: hidden;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.hero__photo .hero__facts > div + div { border-inline-start: 1px solid rgba(255,255,255,.2) !important; }
+.hero__photo .hero__facts dd { color: #fff !important; }
+
+.hero .hero__title, .hero__title, .hero__title .line--thin, .hero .hero__title .line--thin { color: #fff !important; text-shadow: 0 2px 30px rgba(42,31,24,.35); }
+.hero .hero__lead, .hero__lead { color: #fff !important; text-shadow: 0 1px 16px rgba(42,31,24,.5); }
+.hero__title .hero__kicker { color: #fff !important; background: rgba(255,255,255,.14) !important; border-color: rgba(255,255,255,.4) !important; }
+
+/* header sits on the video until it compacts */
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])),
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])) .brand,
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])) .nav__list a,
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])) .nav__list a:hover,
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])) .header-phone { color: #fff !important; }
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])) .menu-toggle { color: #fff; border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.12); }
+
+/* ===== small glass buttons, everywhere ===== */
+.btn, .pg-btn, .pg-btn--ghost, .btn--primary, .btn--light, .btn--ghost,
+.hero .btn--primary, .section--deep .btn--primary, .section--ink .btn--primary, .explorer__info .btn--light, .site-header .btn--light, .pg-top .pg-btn, .pg-hero .pg-btn, .explorer__info .btn {
+  padding: .46em 1.05em !important; font-size: .9rem !important; line-height: 1.25 !important; gap: .45em !important;
+  background: rgba(255,255,255,.42) !important; color: var(--ink) !important; border: 1px solid rgba(42,31,24,.32) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px -12px rgba(42,31,24,.4) !important;
+}
+.btn:hover, .pg-btn:hover, .btn--primary:hover, .btn--light:hover, .explorer__info .btn:hover { background: rgba(255,255,255,.7) !important; border-color: rgba(42,31,24,.6) !important; }
+/* on video / dark */
+.hero .btn, .section--ink .btn, .section--deep .btn, .site-footer .btn, .pg-band .pg-btn, .pg-band .pg-btn--ghost,
+.site-header:not(.is-compact):not(:has([aria-expanded="true"])) .btn {
+  background: rgba(255,255,255,.14) !important; color: #fff !important; border-color: rgba(255,255,255,.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 18px -12px rgba(0,0,0,.5) !important;
+}
+.hero .btn:hover, .section--ink .btn:hover, .section--deep .btn:hover, .pg-band .pg-btn:hover, .site-header .btn:hover { background: rgba(255,255,255,.26) !important; border-color: rgba(255,255,255,.75) !important; color: #fff !important; }
+.explorer__info .btn { background: rgba(42,31,24,.04) !important; color: var(--ink) !important; border-color: rgba(42,31,24,.32) !important; }
+.btn--line, .btn--text { background: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; padding-inline: .2em !important; }
+.hero .btn--line { color: #fff !important; }
+.action-bar .btn { padding: .5em 1em !important; }
+
+/* ===== removals ===== */
+.about__facts { border-top: 0 !important; }
+.about__facts li + li { border-inline-start: 0 !important; }
+.band__cap { display: none !important; }
+
+@media (max-width: 759px) {
+  .hero { min-height: 100svh; padding-bottom: 230px !important; }
+  .hero__photo .hero__facts { grid-template-columns: 1fr 1fr !important; }
+  .hero__photo .hero__facts > div { padding: 12px 14px !important; }
+  .hero__photo .hero__facts dt { font-size: 1.25rem !important; }
+  .hero__photo .hero__facts dd { font-size: .82rem !important; }
+  .hero__vbtn { bottom: 214px; width: 36px; height: 36px; }
+  .hero__video { aspect-ratio: auto !important; }
+}
+.hero__photo::after { background: linear-gradient(180deg, rgba(42,31,24,.62) 0%, rgba(42,31,24,.46) 30%, rgba(42,31,24,.5) 62%, rgba(42,31,24,.82) 100%) !important; }
+.hero .btn--line { background: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; text-decoration: underline; text-underline-offset: .35em; }
+
+/* v2j: cards centred like the rest */
+.explorer__panel { display: flex; flex-direction: column; align-items: center; min-height: 0 !important; background: #fff; border-radius: 22px; overflow: hidden; }
+.explorer__visual { position: relative !important; inset: auto !important; width: 100%; height: clamp(280px, 30vw, 400px) !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; }
+.explorer__visual .pv { padding: 5% 22% 0 !important; }
+.explorer__info { position: static !important; width: min(600px, 100%) !important; text-align: center; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 8px 24px 36px !important; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.explorer__opts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 18px; border: 0 !important; }
+.explorer__opts li { border: 1px solid rgba(42,31,24,.16) !important; border-radius: 999px; padding: .35em .9em !important; font-size: .88rem; }
+.explorer__opts li::before { display: none !important; }
+.explorer__more { margin-bottom: 10px; }
+
+.mstage { align-items: center; text-align: center; }
+.mstage__head { margin-inline: auto; }
+.mcards { justify-content: center; align-items: stretch; width: 100%; }
+.mcard, .mcard__toggle { text-align: center; justify-items: center; }
+.mcard ul, .mcard__body ul { text-align: start; }
+.config { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
+.config figcaption { max-width: 620px; display: flex; flex-direction: column; align-items: center; }
+.config__drawing { max-width: 460px; width: 100%; }
+.config__legend { text-align: start; }
+.mcard, .mcard * { text-align: center !important; }
+.mcard__toggle, .mcard__head, .mcard header { justify-items: center; align-items: center; justify-content: center; }
+.mcard ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.mcard ul li::before { display: none !important; }
+.mcard ul li { padding-inline: 0 !important; }
+.about__facts li, .about__facts li + li { border: 0 !important; justify-content: center; }
+@media (max-width: 759px) { .steps { padding-inline-start: 0 !important; } .steps::before, .steps::after { display: none !important; } }
