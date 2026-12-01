@@ -174,7 +174,7 @@ ORG = {
     "description": "ייצור, ייבוא ושיווק של אריזות לתעשייה: ביג בג, שקי פייה, שקי פוליפרופילן, שקי פחם וחוטי תפירה.",
     "telephone": "+972-8-6167890",
     "email": MAIL,
-    "address": {"@type": "PostalAddress", "streetAddress": "אזור התעשייה באר טוביה",
+    "address": {"@type": "PostalAddress", "streetAddress": "רחוב אסיף, אזור התעשייה באר טוביה",
                 "addressLocality": "באר טוביה", "addressCountry": "IL"},
     "areaServed": "IL",
 }
