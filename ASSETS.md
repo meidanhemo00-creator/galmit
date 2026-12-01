@@ -43,3 +43,7 @@ All from Unsplash (Unsplash License), graded to one warm low-saturation look by 
 | `assets/brand/pashut-yarok.webp` | Pashut Yarok logo (logo-2026.png from ~/Developer/pashut-yarok), links to pashutyarok.co.il | Partner brand asset |
 
 Client logos switched to original colours (2026-11-08, user request). Added: `roth.png` (טחנת קמח רוט, cut from a flour-bag artwork the user supplied, recoloured to its green), `hamama.png` (חממה מאיר סחר, from hamama.biz header, 270x60 source; ask for a larger file).
+
+## Hero video (v2 branch, 2026-12-01)
+
+`assets/video/hero-montage.*` cut from four Pexels clips (Pexels License, free for commercial use): 29014199 crane over urban site (David Pickup), 6475920 tower crane close-up (max laurell), 31130616 dump truck aerial (K), 32268491 forklift loading big bags (Usman AbdulrasheedGambo). Originals in ~/Downloads.
