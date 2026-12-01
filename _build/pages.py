@@ -13,7 +13,7 @@ from legal_content import ACC, PRIV  # noqa: E402
 from content import GUIDES, INDUSTRIES  # noqa: E402
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '69'
+CSS_V = '70'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
