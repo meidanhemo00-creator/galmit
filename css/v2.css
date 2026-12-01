@@ -480,3 +480,8 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 .mcard ul li { padding-inline: 0 !important; }
 .about__facts li, .about__facts li + li { border: 0 !important; justify-content: center; }
 @media (max-width: 759px) { .steps { padding-inline-start: 0 !important; } .steps::before, .steps::after { display: none !important; } }
+/* v2k: quieter hero */
+.hero { padding-bottom: clamp(56px, 8vw, 96px) !important; }
+.hero__lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important; margin-bottom: 28px !important; }
+.hero__vbtn { bottom: 24px !important; }
+@media (max-width: 759px) { .hero { padding-bottom: 80px !important; } .hero__vbtn { bottom: 20px !important; } }
