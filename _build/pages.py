@@ -13,7 +13,7 @@ from legal_content import ACC, PRIV  # noqa: E402
 from content import GUIDES, INDUSTRIES  # noqa: E402
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '69'
+CSS_V = '70'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -203,13 +203,14 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#21160e">
+<meta name="theme-color" content="#c9dff0">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/NotoSansHebrew-var-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Assistant-var-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/telaviv-brutalist-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/telaviv-modernist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=62">
 <link rel="stylesheet" href="/css/main.css?v={CSS_V}">
-<link rel="stylesheet" href="/css/pages.css?v={CSS_V}">{ld_html}
+<link rel="stylesheet" href="/css/pages.css?v={CSS_V}">
+<link rel="stylesheet" href="/css/v2.css?v={CSS_V}">{ld_html}
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="pg">

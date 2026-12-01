@@ -1005,7 +1005,7 @@ html, body { overflow-x: clip; }
 .field-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--paper, #eee); }
 .field-grid figcaption { margin-top: .6em; font-size: .92rem; line-height: 1.45; color: var(--soft); }
 .field-grid figcaption b { color: var(--fg); font-weight: 600; }
-.field { padding-top: clamp(24px, 4vw, 56px); }
-.field .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.field.section { padding-top: clamp(24px, 4vw, 56px); }
+.field.section .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
 .field__more { margin-top: 1.4rem; }
 .field__more a { color: var(--fg); text-decoration: underline; text-underline-offset: .2em; }
