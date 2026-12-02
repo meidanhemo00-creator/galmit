@@ -65,7 +65,7 @@ for dp, _, fs in os.walk(OUT):
         p = os.path.join(dp, f)
         h = open(p, encoding='utf-8').read()
         h = re.sub(r'(href|src|srcset|poster|action)=(["\'])(/[^"\']*)\2', fix_url, h)
-        h = re.sub(r'(srcset=["\'][^"\']*)', lambda m: re.sub(r'(?<=[\s,"\'])/(?!/)', BASE + '/', m.group(1)), h)
+        h = re.sub(r'(srcset=["\'][^"\']*)', lambda m: re.sub(r'(?<=[\s,"\'])/(?!/|galmit-preview/)', BASE + '/', m.group(1)), h)
         h = h.replace('<script defer src="/galmit-preview/_vercel/insights/script.js"></script>', '')
         h = h.replace('<script defer src="/_vercel/insights/script.js"></script>', '')
         h = re.sub(r'<meta name="robots"[^>]*>', '', h)
