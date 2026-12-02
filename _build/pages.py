@@ -13,7 +13,7 @@ from legal_content import ACC, PRIV  # noqa: E402
 from content import GUIDES, INDUSTRIES  # noqa: E402
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '81'
+CSS_V = '84'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -224,6 +224,7 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
         <li><a href="/printing">הדפסה ועיצוב</a></li>
         <li><a href="/guides">מדריכים</a></li>
         <li><a href="/#finder">התאמת פתרון</a></li>
+        <li><a href="/build-your-bag">בנו שק</a></li>
         <li><a href="/#faq">שאלות</a></li>
       </ul>
     </nav>
@@ -378,6 +379,40 @@ def simple_page(slug, title, desc, h1, inner, robots='index, follow', canonical=
     open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(html)
 
 
+BAGS = [
+    ('open-flat', 'פתוח למעלה', 'תחתית שטוחה', 'ביג בג לבן פתוח למעלה עם תחתית שטוחה וארבע לולאות כחולות'),
+    ('open-spout', 'פתוח למעלה', 'פיית פריקה', 'ביג בג לבן פתוח למעלה עם פיית פריקה בתחתית'),
+    ('spout-spout', 'פיית מילוי', 'פיית פריקה', 'ביג בג לבן עם פיית מילוי למעלה ופיית פריקה למטה'),
+    ('skirt-spout', 'חצאית', 'פיית פריקה', 'ביג בג לבן עם חצאית קשורה למעלה ופיית פריקה למטה'),
+    ('skirt-flat', 'חצאית', 'תחתית שטוחה', 'ביג בג לבן עם חצאית קשורה למעלה ותחתית שטוחה'),
+    ('flap-flat', 'מכסה', 'תחתית שטוחה', 'ביג בג לבן עם מכסה מתקפל ותחתית שטוחה'),
+    ('open-fullopen', 'פתוח למעלה', 'תחתית נפתחת', 'ביג בג לבן פתוח למעלה עם תחתית שנפתחת לגמרי'),
+    ('low-open', 'נמוך ופתוח', 'תחתית שטוחה', 'ביג בג לבן נמוך ורחב, פתוח למעלה'),
+]
+
+
+def bags_html(root='/'):
+    items = ''.join(
+        f'<li><figure><img src="{root}assets/bags/{k}-600.webp" srcset="{root}assets/bags/{k}-600.webp 600w, {root}assets/bags/{k}-1000.webp 1000w" '
+        f'sizes="(max-width: 900px) 50vw, 25vw" alt="{alt}" loading="lazy" decoding="async" width="600" height="600">'
+        f'<figcaption>{top}<span>{bot}</span></figcaption></figure></li>' for k, top, bot, alt in BAGS)
+    return f'<ul class="bags-grid" role="list">{items}</ul>'
+
+
+def build_page():
+    path = '/build-your-bag'
+    title = 'בנו את הביג בג שלכם בתלת-ממד | חמו גלמית'
+    desc = 'בוחרים מידה, עומס, חלק עליון, תחתית, לולאות והדפסת לוגו, ורואים את הביג בג נבנה בתלת-ממד. שולחים את המפרט בוואטסאפ ומקבלים הצעת מחיר.'
+    h = head(title, desc, path).replace('<link rel="stylesheet" href="/css/v2.css', '<link rel="stylesheet" href="/css/builder.css?v=' + CSS_V + '">\n<link rel="stylesheet" href="/css/v2.css', 1)
+    body = open(os.path.join(ROOT, '_build', 'builder_body.html'), encoding='utf-8').read()
+    gallery = ('<section class="pg-sec bb-range" aria-labelledby="range-h"><div class="wrap"><h2 id="range-h">מבנים נפוצים</h2>'
+               + bags_html() + '</div></section>\n')
+    body = body.replace('</main>', gallery + '</main>', 1)
+    scripts = '<script src="/js/vendor/three-r128.min.js?v=2" defer></script>\n<script src="/js/builder.js?v=' + CSS_V + '" defer></script>\n'
+    html = h + body + foot().replace('</body>', scripts + '</body>', 1)
+    open(os.path.join(ROOT, 'build-your-bag.html'), 'w', encoding='utf-8').write(html)
+
+
 ALL = {}
 
 
@@ -487,6 +522,7 @@ def main():
     for g in INDUSTRIES:
         article_page(g, 'industry')
     guides_index()
+    build_page()
     llms_txt()
     simple_page('accessibility', 'הצהרת נגישות',
                 'הצהרת הנגישות של אתר חמו גלמית: התאמה לתקן הישראלי ת״י 5568 ברמה AA, מה הותאם באתר ופרטים לפניות בנושא נגישות.',
@@ -500,7 +536,7 @@ def main():
     <ul>{links}</ul>
     <p>או פשוט להתקשר: <a href="{PHONE_HREF}"><bdi dir="ltr">{PHONE}</bdi></a></p>''', robots='noindex, follow')
 
-    urls = [('/', '1.0')] + [('/' + p['slug'], '0.8') for p in PRODUCTS] + [('/guides', '0.6')] + [('/' + g['slug'], '0.7') for g in INDUSTRIES + GUIDES] + [('/accessibility', '0.2'), ('/privacy', '0.2')]
+    urls = [('/', '1.0')] + [('/' + p['slug'], '0.8') for p in PRODUCTS] + [('/guides', '0.6'), ('/build-your-bag', '0.7')] + [('/' + g['slug'], '0.7') for g in INDUSTRIES + GUIDES] + [('/accessibility', '0.2'), ('/privacy', '0.2')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

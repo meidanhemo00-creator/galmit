@@ -27,7 +27,7 @@
   const groups = [
     ['.cats__list > li', 90], ['.field-grid > li', 110], ['.about__facts > li', 100],
     ['.hero__facts > div', 90], ['.steps > li', 120], ['.band', 0],
-    ['.mcard, .mtile', 80],
+    ['.mcard, .mtile', 80], ['.bags-grid > li', 70],
   ];
   const io = new IntersectionObserver((ents) => ents.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-up'); io.unobserve(e.target); }

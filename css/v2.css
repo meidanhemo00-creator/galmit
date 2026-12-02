@@ -485,3 +485,6 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 .hero__lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important; margin-bottom: 28px !important; }
 .hero__vbtn { bottom: 24px !important; }
 @media (max-width: 759px) { .hero { padding-bottom: 80px !important; } .hero__vbtn { bottom: 20px !important; } }
+
+/* v2l: step headings always full ink (readability) */
+.step:not(.is-lit) h3 { color: inherit; }

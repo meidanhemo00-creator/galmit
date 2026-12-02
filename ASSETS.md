@@ -47,3 +47,8 @@ Client logos switched to original colours (2026-11-08, user request). Added: `ro
 ## Hero video (v2 branch, 2026-12-01)
 
 `assets/video/hero-montage.*` cut from four Pexels clips (Pexels License, free for commercial use): 29014199 crane over urban site (David Pickup), 6475920 tower crane close-up (max laurell), 31130616 dump truck aerial (K), 32268491 forklift loading big bags (Usman AbdulrasheedGambo). Originals in ~/Downloads.
+
+## One Ton Bag (own US site, used with owner approval, 2 Dec 2026)
+- assets/bags/*.webp: studio product shots from onetonbag theme (otb-01..08)
+- js/builder.js: 3D bag builder ported from onetonbag configurator (Hebrew, cm/kg, WhatsApp quote)
+- js/vendor/three-r128.min.js: three.js r128 + OrbitControls (MIT)
