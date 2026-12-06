@@ -103,7 +103,7 @@ GUIDES = [
 <p>ספרו לנו מה אתם אורזים, כמה ממלאים בכל שק, איך ממלאים ומרוקנים, וכמה שקים אתם צריכים בחודש. עם הפרטים האלה נחזור אליכם עם הצעה שמתאימה לשימוש בפועל.</p>
 '''),
 
-    dict(slug='guides/printing-on-bags', photos=['alman-closeup', 'faran-sacks'], short='איך לתכנן הדפסה על שק',
+    dict(slug='guides/printing-on-bags', photos=['alman-closeup', 'madgar-gravel', 'faran-sacks'], short='איך לתכנן הדפסה על שק',
          title='הדפסה על שקים: איך לתכנן גרפיקה שעובדת | חמו גלמית',
          h1='איך לתכנן הדפסה על שק',
          desc='מה לכתוב על השק, איך לבנות גרפיקה שנקראת ממרחק, מתי כדאי למינציה ואיך לקבל עיצוב גרפי לשק בחינם.',
@@ -175,7 +175,7 @@ INDUSTRIES = [
 <p>כשיש כמה סוגי זרעים או מספוא, הדפסה ברורה או צבע בד שונה עוזרים לזהות כל שק במחסן. את הגרפיקה מעצבים בחינם.</p>
 '''),
 
-    dict(slug='industries/construction', photos=['alman-sand-rows', 'faran-forklift', 'alman-gravel'], short='ביג בג לחול ולחומרי בנייה',
+    dict(slug='industries/construction', photos=['alman-sand-rows', 'madgar-rows', 'faran-forklift', 'alman-gravel', 'madgar-gravel', 'faran-loader'], short='ביג בג לחול ולחומרי בנייה',
          title='ביג בג לחול ולחומרי בנייה | חמו גלמית',
          h1='ביג בג לחול ולחומרי בנייה',
          desc='ביג בג לחול, לחצץ ולחומרי בנייה: עומס מתאים, לולאות הרמה למנוף ולמלגזה, UV לאחסון באתר, ושקי פייה לחומרים אבקתיים.',
