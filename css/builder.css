@@ -149,3 +149,9 @@
 .bb .card b:only-child { padding: 4px 0; }
 .bb h1, .bb h2, .bb .card b, .bb-intro p { text-wrap: balance; }
 .bb p, .bb span, .bb li { text-wrap: balance; }
+.bb .bb-or { display: flex; align-items: center; gap: 10px; color: var(--bb-soft); font-size: .85rem; }
+.bb .bb-or::before, .bb .bb-or::after { content: ""; flex: 1; border-top: 1px solid var(--bb-line); }
+.bb .bb-lead { display: grid; gap: 10px; }
+.bb .bb-lead__t { margin: 0; font-weight: 700; text-align: right; }
+.bb .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.bb .bb-lead__thanks p { margin: 0; }

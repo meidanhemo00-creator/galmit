@@ -976,7 +976,7 @@
     e.currentTarget.setAttribute("aria-pressed", String(controls.autoRotate));
   });
   const COLORS = { white: "לבן", tan: "בז׳", green: "ירוק", black: "שחור", blue: "כחול", orange: "כתום" };
-  function waLink() {
+  function specLines() {
     const q = Math.max(0, st.qty | 0);
     const fab = st.fabric === "white" ? "לבן" : `${COLORS[st.fabric]}${st.fabricNote ? " (" + st.fabricNote + ")" : ""}`;
     const prt = st.printed
@@ -1000,8 +1000,35 @@
     if (st.notes.trim()) L.push(`פרטים: ${st.notes.trim()}`);
     L.push(`כמות: ${q.toLocaleString()} שקים`);
     L.push(`קוד: ${specCode()}`);
-    return "https://wa.me/97286167890?text=" + encodeURIComponent(L.join("\n"));
+    return L;
   }
+  function waLink() {
+    return "https://wa.me/97286167890?text=" + encodeURIComponent(specLines().join("\n"));
+  }
+  /* same inquiry system as the contact form: /api/contact (SMTP), FormSubmit as fallback */
+  const lf = $("#bbLead");
+  if (lf) lf.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#bbName").value.trim(), phone = $("#bbPhone").value.trim(), out = $("#bbLeadStatus"), btn = $("#bbLeadBtn");
+    const digits = phone.replace(/\D/g, "");
+    if (name.length < 2) { out.textContent = "נא למלא שם."; $("#bbName").focus(); return; }
+    if (digits.length < 9 || digits.length > 12) { out.textContent = "נא למלא מספר טלפון מלא."; $("#bbPhone").focus(); return; }
+    if (lf.elements._honey.value) return;
+    const lines = specLines().slice(1);
+    const data = { name, phone, company: "", qty: `${Math.max(0, st.qty | 0).toLocaleString()} שקים`, message: lines.join("\n"), source: "בונה השקים" };
+    btn.disabled = true; btn.textContent = "שולחים..."; out.textContent = "";
+    try {
+      let res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (res.status === 503 || res.status === 404 || res.status === 405)
+        res = await fetch("https://formsubmit.co/ajax/bags@pashutyarok.co.il", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ _subject: `מפרט מבונה השקים: ${name}`, _template: "table", _captcha: "false", "שם": name, "טלפון": phone, "מפרט": data.message }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || j.ok === false || String(j.success) === "false") throw new Error(res.status);
+      lf.hidden = true; $("#bbLeadThanks").hidden = false; $("#bbLeadThanks").focus({ preventScroll: true });
+    } catch {
+      out.innerHTML = 'משהו השתבש בשליחה. אפשר לשלוח בוואטסאפ או להתקשר <a href="tel:+97286167890"><bdi dir="ltr">08-6167890</bdi></a>.';
+    } finally { btn.disabled = false; btn.textContent = "שליחה ונחזור אליכם"; }
+  });
   presets();
   initThree();
   update();

@@ -25,6 +25,7 @@ export default async function handler(req, res) {
   const phone = clean(body.phone, 40);
   const company = clean(body.company, 160);
   const qty = clean(body.qty, 120);
+  const source = clean(body.source, 60);
   const message = String(body.message ?? '').trim().slice(0, 3000);
   const digits = phone.replace(/\D/g, '');
   if (name.length < 2 || digits.length < 9 || digits.length > 12) {
@@ -38,7 +39,9 @@ export default async function handler(req, res) {
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000
   });
 
-  const rows = [['שם', name], ['טלפון', phone], ['חברה', company || '-'], ['כמות חודשית', qty || '-'], ['מה אורזים', message || '-']];
+  const rows = source
+    ? [['מקור', source], ['שם', name], ['טלפון', phone], ['כמות', qty || '-'], ['מפרט', message || '-']]
+    : [['שם', name], ['טלפון', phone], ['חברה', company || '-'], ['כמות חודשית', qty || '-'], ['מה אורזים', message || '-']];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px">
 <p>פנייה חדשה מהאתר galmit.co.il</p>
@@ -51,7 +54,7 @@ export default async function handler(req, res) {
     await transport.sendMail({
       from: { name: 'אתר גלמית', address: process.env.SMTP_FROM || SMTP_USER },
       to: process.env.CONTACT_TO || 'bags@pashutyarok.co.il',
-      subject: `פנייה מהאתר: ${name}${company ? ` · ${company}` : ''}`,
+      subject: source ? `מפרט מ${source}: ${name}` : `פנייה מהאתר: ${name}${company ? ` · ${company}` : ''}`,
       text, html
     });
     return res.status(200).json({ ok: true });

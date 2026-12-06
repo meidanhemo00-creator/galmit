@@ -206,6 +206,18 @@
         <p class="note" id="qtyWarn">הזמנת ביג בג מתחילה מ-1,500 שקים.</p>
         <a class="btn btn--primary bb-send" data-wa href="https://wa.me/97286167890" target="_blank" rel="noopener">שליחת המפרט בוואטסאפ</a>
         <p class="note">ההודעה נפתחת עם כל המפרט כבר כתוב. אפשר לשנות לפני השליחה.</p>
+        <div class="bb-or"><span>או</span></div>
+        <form class="bb-lead" id="bbLead" novalidate>
+          <p class="bb-lead__t">השאירו שם וטלפון, ונחזור אליכם עם הצעת מחיר</p>
+          <div class="row">
+            <div class="bb-field"><label for="bbName">שם</label><input id="bbName" name="name" type="text" autocomplete="name"></div>
+            <div class="bb-field"><label for="bbPhone">טלפון</label><input id="bbPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+          </div>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn bb-send" id="bbLeadBtn" type="submit">שליחה ונחזור אליכם</button>
+          <p class="hint" id="bbLeadStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="bb-lead__thanks" id="bbLeadThanks" hidden tabindex="-1"><p><b>תודה, קיבלנו את המפרט.</b> נחזור אליכם בהקדם.</p></div>
         <p class="help">מעדיפים לדבר? <a href="tel:+97286167890"><bdi dir="ltr">08-6167890</bdi></a></p>
       </div>
     </section>
