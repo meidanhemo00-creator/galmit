@@ -128,3 +128,10 @@
 .pg-table caption { text-align: start; font-size: .85rem; color: var(--soft, rgba(42,31,24,.7)); padding-bottom: 8px; }
 .pg-table th, .pg-table td { text-align: start; padding: 12px 10px; border-bottom: 1px solid rgba(42,31,24,.14); vertical-align: top; }
 .pg-table thead th { font-size: .85rem; }
+.pg-gloss { margin: 0 0 24px; }
+.pg-gloss dt { font-weight: 700; margin-top: 18px; }
+.pg-gloss dd { margin: 4px 0 0; }
+.pg-qlist { padding-inline-start: 1.4em; }
+.pg-qlist li { margin-bottom: 12px; }
+.pg-sources ol { padding-inline-start: 1.4em; font-size: .9rem; }
+.pg-sources li { margin-bottom: 6px; overflow-wrap: anywhere; }

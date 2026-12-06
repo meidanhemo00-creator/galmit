@@ -12,10 +12,11 @@ sys.path.insert(0, os.path.join(ROOT, '_build'))
 from legal_content import ACC, PRIV  # noqa: E402
 from content import GUIDES, INDUSTRIES  # noqa: E402
 from guides_more import MORE_GUIDES  # noqa: E402
-GUIDES = GUIDES + MORE_GUIDES
+from guides_research import RESEARCH_GUIDES  # noqa: E402
+GUIDES = GUIDES + MORE_GUIDES + RESEARCH_GUIDES
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '92'
+CSS_V = '93'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -437,6 +438,11 @@ def title_of(slug):
     return slug
 
 
+def ltr(t):
+    """keep sizes like 50×50×70 and ratios like 5:1 in reading order inside Hebrew text"""
+    return re.sub(r'(?<![\w>])(\d+(?:[.,]\d+)*(?:[×:]\d+(?:[.,]\d+)*)+)', r'<bdi dir="ltr">\1</bdi>', t)
+
+
 def article_page(a, kind):
     path = '/' + a['slug']
     is_guide = kind == 'guide'
@@ -459,7 +465,18 @@ def article_page(a, kind):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a['faq']]})
         faq_html = '<section class="pg-sec" aria-labelledby="faq-h"><h2 id="faq-h">שאלות נפוצות</h2><div class="pg-faq">' + ''.join(
-            f'<details class="pg-faq__item"><summary>{q}</summary><p>{ans}</p></details>' for q, ans in a['faq']) + '</div></section>'
+            f'<details class="pg-faq__item"><summary>{ltr(q)}</summary><p>{ltr(ans)}</p></details>' for q, ans in a['faq']) + '</div></section>'
+    src_html = ''
+    if a.get('sources'):
+        src_html = '<section class="pg-sec pg-sources" aria-labelledby="src-h"><h2 id="src-h">מקורות</h2><ol>' + ''.join(
+            f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in a['sources']) + '</ol></section>'
+        if is_guide:
+            ld[-1 if not a.get('faq') else -2]['citation'] = [{"@type": "CreativeWork", "name": t, "url": u} for t, u in a['sources']]
+    if a['slug'] == 'guides/big-bag-glossary':
+        import re as _re
+        terms = _re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', a['body'], _re.S)
+        ld.append({"@context": "https://schema.org", "@type": "DefinedTermSet", "name": a['h1'], "url": SITE + path, "inLanguage": "he",
+                   "hasDefinedTerm": [{"@type": "DefinedTerm", "name": _re.sub('<[^>]+>', '', t), "description": _re.sub('<[^>]+>', '', d)} for t, d in terms]})
     prods = ''
     if a.get('products'):
         prods = '<section class="pg-sec" aria-labelledby="prod-h"><h2 id="prod-h">המוצרים שמתאימים</h2><ul class="pg-rel__list">' + ''.join(
@@ -481,6 +498,7 @@ def article_page(a, kind):
 {a['body']}
 {field_section(a['photos']) if a.get('photos') else ''}
 {faq_html}
+{src_html}
 {prods}
 <section class="pg-sec" aria-labelledby="more-h"><h2 id="more-h">כדאי לקרוא גם</h2><ul class="pg-links">{rel}</ul></section>
 </div>
