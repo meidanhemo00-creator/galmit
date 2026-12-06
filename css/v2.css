@@ -534,3 +534,7 @@ p, li, dd, td, th, label, .hint, .note, .help, .card span, .pg-article p, .pg-le
 
 /* v2s: client logos without cards */
 .marquee .clients__list > li { background: none !important; box-shadow: none !important; }
+
+/* v2t: field photos in balanced rows (3 per row on wide screens, 1 on phones) */
+.field-grid { grid-template-columns: 1fr !important; }
+@media (min-width: 760px) { .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
