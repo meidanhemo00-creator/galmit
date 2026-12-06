@@ -11,14 +11,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, '_build'))
 from legal_content import ACC, PRIV  # noqa: E402
 from content import GUIDES, INDUSTRIES  # noqa: E402
+from guides_more import MORE_GUIDES  # noqa: E402
+GUIDES = GUIDES + MORE_GUIDES
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '84'
+CSS_V = '86'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
 MAIL = 'bags@pashutyarok.co.il'
-WA = 'https://wa.me/972522227856?text='
+WA = 'https://wa.me/97286167890?text='
 
 from urllib.parse import quote
 
@@ -36,7 +38,7 @@ PRODUCTS = [
     dict(slug='big-bag', photos=['faran-loader', 'alman-sand-rows', 'faran-forklift'], key='bulk', short='ביג בג', tile='tile-bulk', art='bulk', strip=True,
          title='ביג בג: שקי ענק לתעשייה בהתאמה אישית | חמו גלמית',
          h1='ביג בג (שקי ענק FIBC) בהתאמה אישית',
-         desc='ביג בג (שקי ענק FIBC) לאריזה ולשינוע של חומרים בתפזורת. מידה, מבנה, פיות מילוי וריקון, בד לבן או בצבע, UV והדפסה. עיצוב גרפי בחינם.',
+         desc='ביג בג (שקי ענק FIBC) לאריזה ולשינוע של חומרים בתפזורת. מידה, מבנה, פיות מילוי וריקון, בד לבן או בצבע, הגנת UV מובנית והדפסה. עיצוב גרפי בחינם.',
          lead='שקי ענק לאריזה, לאחסון ולשינוע של חומרים בכמויות גדולות. כל שק נבנה לפי הקו שלכם, עד התפר האחרון: מידה, מבנה, פיות, צבע הבד והדפסה. ואת הגרפיקה אנחנו מעצבים בחינם.',
          sections=[
              ('מה זה ביג בג?', '''<p>ביג בג, שנקרא גם שק ענק או FIBC (Flexible Intermediate Bulk Container), הוא שק גדול מפוליפרופילן ארוג עם לולאות הרמה. הוא מיועד לאריזה, לאחסון ולשינוע של חומרים בתפזורת: ממלאים אותו מלמעלה, מרימים אותו במלגזה או בעגורן בעזרת הלולאות, ומרוקנים אותו כשמגיעים ליעד.</p>
@@ -52,12 +54,12 @@ PRODUCTS = [
                ('פיית ריקון', 'עם או בלי, לפי אופן הפריקה'),
                ('בד', 'פוליפרופילן ארוג, לא ממוחזר'),
                ('צבע הבד', 'לבן או בצבע'),
-               ('הגנת UV', 'אופציונלית, לשקים שמאוחסנים בחוץ'),
+               ('הגנת UV', 'כלולה בכל ביג בג'),
                ('הדפסה', 'הדפסה איכותית על השק, לפי הגרפיקה שלכם'),
                ('עיצוב גרפי', 'בחינם')],
          faq=[('מה ההבדל בין ביג בג לשק רגיל?', 'ביג בג נועד לכמויות גדולות ומורם במלגזה או בעגורן בעזרת לולאות. שק רגיל נועד לכמויות קטנות שמרימים ביד. אם אתם אורזים בתפזורת, ביג בג חוסך זמן ומקום.'),
-              ('אפשר להזמין ביג בג בצבע?', 'כן. אפשר לבחור בד לבן או בד בצבע, ולהוסיף הדפסה איכותית עם הגרפיקה שלכם. את העיצוב אנחנו עושים בחינם.'),
-              ('מתי צריך הגנת UV?', 'כשהשקים עומדים בחוץ ונחשפים לשמש לאורך זמן. הגנת UV עוזרת לבד לשמור על החוזק שלו. לשקים שמאוחסנים בפנים בדרך כלל אין בה צורך.'),
+              ('אפשר להזמין ביג בג בצבע?', 'כן. הבד הסטנדרטי לבן, ואפשר להזמין גם בד בצבע. בד צבעוני מעלה את המחיר ודורש כמות מינימום. את העיצוב הגרפי לשק אנחנו עושים בחינם.'),
+              ('האם יש בביג בג הגנת UV?', 'בביג בג הגנת UV היא חובה, והיא כלולה בכל שק שלנו. השמש מחלישה את הבד, ובישראל שקים עומדים בחוץ הרבה זמן.'),
               ('יש ביג בג במלאי?', 'חלק ממידות הביג בג זמינות במלאי השוטף. שקים בהתאמה אישית מייצרים לפי הזמנה, ונתאם איתכם כמויות ולוחות זמנים.')]),
 
     dict(slug='valve-bags', key='valve', short='שקי פייה', tile='tile-valve', art='valve-flat',
@@ -223,7 +225,6 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
         <li><a href="/#products">מוצרים</a></li>
         <li><a href="/printing">הדפסה ועיצוב</a></li>
         <li><a href="/guides">מדריכים</a></li>
-        <li><a href="/#finder">התאמת פתרון</a></li>
         <li><a href="/build-your-bag">בנו שק</a></li>
         <li><a href="/#faq">שאלות</a></li>
       </ul>
@@ -303,7 +304,7 @@ def crumbs(items):
 
 def product_page(p):
     path = '/' + p['slug']
-    wa = WA + quote(f'היי עמית, הגעתי מהאתר של חמו גלמית, מעמוד {p["short"]}.')
+    wa = WA + quote(f'היי, הגעתי מהאתר של חמו גלמית, מעמוד {p["short"]}.')
     crumbs_html, crumbs_ld = crumbs([('דף הבית', '/'), (p['short'], None)])
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p['faq']]}
@@ -335,7 +336,7 @@ def product_page(p):
         <h1>{p['h1']}</h1>
         <p class="pg-lead">{p['lead']}</p>
         <div class="pg-cta">
-          <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ לעמית</a>
+          <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ</a>
           <a class="btn pg-btn--ghost" href="{PHONE_HREF}">חייגו <bdi dir="ltr">{PHONE}</bdi></a>
         </div>
       </div>
@@ -353,7 +354,7 @@ def product_page(p):
       <p>נחזור אליכם עם הצעת מחיר, כיוון ואפשרויות התאמה.</p>
     </div>
     <div class="pg-cta">
-      <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ לעמית</a>
+      <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ</a>
       <a class="btn pg-btn--ghost" href="/#contact">להשאיר פרטים</a>
     </div>
   </div>
@@ -401,9 +402,11 @@ def bags_html(root='/'):
 
 def build_page():
     path = '/build-your-bag'
-    title = 'בנו את הביג בג שלכם בתלת-ממד | חמו גלמית'
-    desc = 'בוחרים מידה, עומס, חלק עליון, תחתית, לולאות והדפסת לוגו, ורואים את הביג בג נבנה בתלת-ממד. שולחים את המפרט בוואטסאפ ומקבלים הצעת מחיר.'
-    h = head(title, desc, path).replace('<link rel="stylesheet" href="/css/v2.css', '<link rel="stylesheet" href="/css/builder.css?v=' + CSS_V + '">\n<link rel="stylesheet" href="/css/v2.css', 1)
+    title = 'בנו שק: ביג בג או שק פוליפרופילן בתלת-ממד | חמו גלמית'
+    desc = 'בונים ביג בג או שק פוליפרופילן בכמה בחירות: מידה, עומס, מבנה, ידיות, צבע והדפסת לוגו. רואים את השק בתלת-ממד ושולחים את המפרט בוואטסאפ להצעת מחיר.'
+    crumbs_html, crumbs_ld = crumbs([('דף הבית', '/'), ('בנו את השק שלכם', None)])
+    page_ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path, "url": SITE + path, "name": 'בנו את השק שלכם', "description": desc, "inLanguage": "he", "publisher": ORG}
+    h = head(title, desc, path, [crumbs_ld, page_ld]).replace('<link rel="stylesheet" href="/css/v2.css', '<link rel="stylesheet" href="/css/builder.css?v=' + CSS_V + '">\n<link rel="stylesheet" href="/css/v2.css', 1)
     body = open(os.path.join(ROOT, '_build', 'builder_body.html'), encoding='utf-8').read()
     gallery = ('<section class="pg-sec bb-range" aria-labelledby="range-h"><div class="wrap"><h2 id="range-h">מבנים נפוצים</h2>'
                + bags_html() + '</div></section>\n')
@@ -421,13 +424,15 @@ def title_of(slug):
         for x in coll:
             if x['slug'] == slug:
                 return x['short']
+    if slug == 'build-your-bag':
+        return 'בנו את השק שלכם'
     return slug
 
 
 def article_page(a, kind):
     path = '/' + a['slug']
     is_guide = kind == 'guide'
-    wa = WA + quote(f'היי עמית, הגעתי מהאתר של חמו גלמית, מהעמוד "{a["short"]}".')
+    wa = WA + quote(f'היי, הגעתי מהאתר של חמו גלמית, מהעמוד "{a["short"]}".')
     trail = [('דף הבית', '/'), ('מדריכים', '/guides') if is_guide else ('תעשיות', None), (a['short'], None)]
     if not is_guide:
         trail = [('דף הבית', '/'), (a['short'], None)]
@@ -441,6 +446,12 @@ def article_page(a, kind):
     else:
         ld.append({"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path, "url": SITE + path,
                    "name": a['h1'], "description": a['desc'], "inLanguage": "he", "publisher": ORG})
+    faq_html = ''
+    if a.get('faq'):
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a['faq']]})
+        faq_html = '<section class="pg-sec" aria-labelledby="faq-h"><h2 id="faq-h">שאלות נפוצות</h2><div class="pg-faq">' + ''.join(
+            f'<details class="pg-faq__item"><summary>{q}</summary><p>{ans}</p></details>' for q, ans in a['faq']) + '</div></section>'
     prods = ''
     if a.get('products'):
         prods = '<section class="pg-sec" aria-labelledby="prod-h"><h2 id="prod-h">המוצרים שמתאימים</h2><ul class="pg-rel__list">' + ''.join(
@@ -461,6 +472,7 @@ def article_page(a, kind):
 <div class="wrap pg-body pg-article">
 {a['body']}
 {field_section(a['photos']) if a.get('photos') else ''}
+{faq_html}
 {prods}
 <section class="pg-sec" aria-labelledby="more-h"><h2 id="more-h">כדאי לקרוא גם</h2><ul class="pg-links">{rel}</ul></section>
 </div>
@@ -471,7 +483,7 @@ def article_page(a, kind):
       <p>נחזור אליכם עם הצעת מחיר, כיוון ואפשרויות התאמה.</p>
     </div>
     <div class="pg-cta">
-      <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ לעמית</a>
+      <a class="btn pg-btn" href="{wa}" target="_blank" rel="noopener">וואטסאפ</a>
       <a class="btn pg-btn--ghost" href="{PHONE_HREF}">חייגו <bdi dir="ltr">{PHONE}</bdi></a>
     </div>
   </div>
@@ -507,7 +519,7 @@ def guides_index():
 def llms_txt():
     L = ['# חמו גלמית בע״מ (Hemo Galmit Packaging)', '',
          '> ייצור, ייבוא ושיווק של אריזות לתעשייה בישראל, למעלה מ-25 שנה: ביג בג (שקי ענק FIBC), שקי פייה (Valve), שקי פוליפרופילן ארוג, שקי פחם וחוטי תפירה. התאמה אישית של מידה, מבנה, פיות, צבע והדפסה, ועיצוב גרפי לשק בחינם. הזמנה דחופה? מדפיסים בארץ.', '',
-         f'- טלפון: {PHONE}', f'- אימייל: {MAIL}', '- וואטסאפ (עמית): 052-222-7856', '- מיקום: אזור התעשייה באר טוביה', '',
+         f'- טלפון: {PHONE}', f'- אימייל: {MAIL}', '- וואטסאפ: 08-6167890', '- מיקום: אזור התעשייה באר טוביה', '',
          '## מוצרים'] + [f'- [{p["h1"]}]({SITE}/{p["slug"]}): {p["desc"]}' for p in PRODUCTS] + ['', '## מדריכים'] + \
         [f'- [{g["h1"]}]({SITE}/{g["slug"]}): {g["desc"]}' for g in GUIDES] + ['', '## תעשיות'] + \
         [f'- [{g["h1"]}]({SITE}/{g["slug"]}): {g["desc"]}' for g in INDUSTRIES] + ['']

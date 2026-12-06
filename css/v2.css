@@ -488,3 +488,16 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 
 /* v2l: step headings always full ink (readability) */
 .step:not(.is-lit) h3 { color: inherit; }
+
+/* v2m: steps centered, number above */
+.pg-steps li { padding-inline-start: 0; text-align: center; }
+.pg-steps li::before { position: static; display: block; margin-bottom: 2px; }
+
+/* v2n: short contact form, name + phone side by side even on phones */
+.contact .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contact__form .field { margin-bottom: 12px; }
+.contact__form .field label { margin-bottom: 4px; }
+.contact__form-body { gap: 0; }
+
+/* v2o: clients line readable on light hero */
+.pg-clients { color: var(--ink); border-inline-start: 0; padding-inline-start: 0; margin-inline: auto; }

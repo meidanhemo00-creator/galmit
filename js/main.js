@@ -13,7 +13,7 @@
     bulk: {
       page: '/big-bag', name: 'ביג בג', tag: 'FIBC · BIG BAG', cta: 'ביג בג',
       desc: 'ביג בג (שקי ענק) לאריזה ולשינוע של חומרים בכמויות גדולות. כל שק נבנה לפי מה שאתם צריכים, עד רמת התפר העליון.',
-      opts: ['מידה ומבנה בהתאמה אישית', 'עם או בלי פיות מילוי וריקון', 'בד לבן או בד בצבע', 'פוליפרופילן ארוג ולא ממוחזר, עם אפשרות ל-UV', 'הדפסה איכותית על השק']
+      opts: ['מידה ומבנה בהתאמה אישית', 'עם או בלי פיות מילוי וריקון', 'בד לבן או בד בצבע', 'פוליפרופילן ארוג ולא ממוחזר, עם הגנת UV מובנית', 'הדפסה איכותית על השק']
     },
     valve: {
       page: '/valve-bags', name: 'שקי פייה', tag: 'VALVE BAG', cta: 'שקי פייה',
@@ -50,7 +50,17 @@
     if (open) menu.querySelector('a')?.focus();
   };
   menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  menu.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const h = a.getAttribute('href') || '';
+    const t = h.startsWith('#') && h.length > 1 ? $(h) : null;
+    if (t) {
+      e.preventDefault();
+      setMenu(false);
+      requestAnimationFrame(() => { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', h); });
+    } else setMenu(false);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
   });
@@ -58,7 +68,7 @@
 
   // Active nav link
   const navLinks = $$('.nav__list a');
-  const navTargets = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const navTargets = navLinks.map((a) => { const h = a.getAttribute('href') || ''; return h.startsWith('#') && h.length > 1 ? $(h) : null; }).filter(Boolean);
   const navIO = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -224,6 +234,7 @@
 
   /* ---------- Finder: 3 steps -> ready WhatsApp message to Amit ---------- */
   const finder = $('[data-finder]');
+  if (finder) {
   const fForm = $('[data-finder-form]', finder);
   const steps = $$('.finder__step', finder);
   const summary = $('.finder__summary', finder);
@@ -236,7 +247,7 @@
   const view = $('[data-stage-view]', finder);
   const stageName = $('[data-stage-name]', finder);
   const tag = $('[data-tag]', finder);
-  const WA_NUMBER = '972522227856';
+  const WA_NUMBER = '97286167890';
   const ART = { 'ביג בג': 'bulk', 'הכל': 'bulk', 'שקי פייה': 'pp', 'שקי פוליפרופילן': 'pp', 'שקי פחם': 'coal', 'חוטי תפירה': 'thread' };
   const fdName = $('#fd-name'), fdCompany = $('#fd-company'), fdQty = $('#fd-qty');
   const fdErr = $('[data-fd-err]', finder);
@@ -258,7 +269,7 @@
   };
 
   const message = () => {
-    const lines = ['היי עמית, הגעתי מהאתר של חמו גלמית.', `שם: ${fdName.value.trim()}`];
+    const lines = ['היי, הגעתי מהאתר של חמו גלמית.', `שם: ${fdName.value.trim()}`];
     if (fdCompany.value.trim()) lines.push(`חברה: ${fdCompany.value.trim()}`);
     lines.push(`מתעניינים ב: ${pickedText('product')}`);
     lines.push(`אורזים: ${pickedText('material')}`);
@@ -473,6 +484,7 @@
   });
   updateNav();
 
+  }
   /* ---------- Materials: one card open at a time ---------- */
   const mcards = $$('[data-mcard]');
   mcards.forEach((card) => {
@@ -559,7 +571,7 @@
     const first = ['name', 'phone'].find((k) => errors[k]);
     if (first) { formStatus.textContent = ''; fields[first].focus(); return; }
     if (form.elements._honey.value) return;
-    const v = (k) => fields[k].value.trim();
+    const v = (k) => (fields[k] ? fields[k].value.trim() : '');
     const data = { name: v('name'), phone: v('phone'), company: v('company'), qty: v('qty'), message: v('need') };
     submitBtn.disabled = true;
     submitBtn.textContent = 'שולחים...';
@@ -587,7 +599,7 @@
       thanks.hidden = false;
       thanks.focus({ preventScroll: true });
     } catch {
-      formStatus.innerHTML = 'משהו השתבש בשליחה. אפשר לכתוב לעמית ב<a href="https://wa.me/972522227856" target="_blank" rel="noopener">וואטסאפ</a> או להתקשר <a href="tel:+97286167890"><bdi dir="ltr">08-6167890</bdi></a>.';
+      formStatus.innerHTML = 'משהו השתבש בשליחה. אפשר לכתוב לנו ב<a href="https://wa.me/97286167890" target="_blank" rel="noopener">וואטסאפ</a> או להתקשר <a href="tel:+97286167890"><bdi dir="ltr">08-6167890</bdi></a>.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'שליחה';

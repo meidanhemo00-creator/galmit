@@ -133,3 +133,17 @@
   .bb .views::-webkit-scrollbar { display: none; }
   .bb .views button { flex: none; padding: 5px 10px; }
 }
+
+/* v3 flows */
+.bb .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bb .lbl--top { display: block; margin-top: 14px; margin-bottom: 6px; }
+.bb .drop--top { margin-top: 12px; }
+.bb textarea { font: inherit; font-size: .95rem; color: var(--bb-ink); background: var(--bb-field); border: 1px solid var(--bb-line); border-radius: 10px; padding: 9px 10px; width: 100%; resize: vertical; }
+.bb .bb-callout { background: rgba(255,255,255,.7); border: 1px solid var(--bb-line); border-radius: 12px; padding: 12px; margin: 0 0 12px; display: grid; gap: 10px; text-align: right; }
+.bb .bb-callout p { margin: 0; font-weight: 700; font-size: .9rem; }
+.bb .bb-more { margin-top: 12px; border-top: 1px dashed var(--bb-line); padding-top: 10px; text-align: right; }
+.bb .bb-more summary { cursor: pointer; font-weight: 700; font-size: .9rem; color: var(--bb-soft); }
+.bb .bb-send { justify-self: start; }
+.bb .tg input:disabled { opacity: 1; }
+.bb #qtyWarn.is-low { color: var(--bb-ink); font-weight: 700; }
+.bb .card b:only-child { padding: 4px 0; }

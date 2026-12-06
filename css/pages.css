@@ -38,8 +38,8 @@
 .pg-uses { display: flex; flex-wrap: wrap; gap: 10px; }
 .pg-uses li { padding: 8px 16px; border: 1px solid rgba(31,26,22,.2); border-radius: 999px; font-size: 1rem; background: var(--cream); }
 .pg-steps { counter-reset: s; display: grid; gap: 12px; }
-.pg-steps li { counter-increment: s; display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; }
-.pg-steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); color: var(--brown); padding-top: .15em; }
+.pg-steps li { counter-increment: s; position: relative; padding-inline-start: 3em; }
+.pg-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; inset-inline-start: 0; top: .1em; font-family: var(--mono); color: var(--brown); }
 .pg-spec { width: 100%; border-collapse: collapse; background: var(--cream); border-radius: 6px; overflow: hidden; }
 .pg-spec th, .pg-spec td { text-align: start; padding: 14px 18px; border-bottom: 1px solid rgba(31,26,22,.1); font-size: 1.04rem; line-height: 1.5; vertical-align: top; }
 .pg-spec thead th { background: var(--brown); color: var(--cream); font-weight: 700; }
@@ -123,3 +123,8 @@
 .pg-card__d { color: rgba(31,26,22,.75); line-height: 1.6; }
 .pg-foot__grid { grid-template-columns: 1.1fr 1fr 1fr 1fr; }
 @media (max-width: 900px) { .pg-foot__grid { grid-template-columns: 1fr; } }
+.pg-table-wrap { overflow-x: auto; margin: 0 0 18px; }
+.pg-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.pg-table caption { text-align: start; font-size: .85rem; color: var(--soft, rgba(42,31,24,.7)); padding-bottom: 8px; }
+.pg-table th, .pg-table td { text-align: start; padding: 12px 10px; border-bottom: 1px solid rgba(42,31,24,.14); vertical-align: top; }
+.pg-table thead th { font-size: .85rem; }
