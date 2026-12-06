@@ -35,7 +35,7 @@
   const NAMES = {
     use: { build: "חומרי בניין", waste: "פסולת", special: "שק ענק מיוחד" },
     top: { open: "פתוח למעלה", flap: "מכסה", skirt: "חצאית", spout: "פיית מילוי" },
-    bottom: { flat: "תחתית שטוחה", spout: "פיית פריקה", fullopen: "תחתית נפתחת" },
+    bottom: { flat: "תחתית שטוחה", spout: "פיית ריקון", fullopen: "תחתית נפתחת" },
     loops: { regular: "4 ידיות רגילות", side: "ידיות צד" },
     industry: { food: "מזון", build: "בנייה", agri: "חקלאות", other: "אחר" },
     ptype: { regular: "שק רגיל", gusset: "שק עם קיפול", block: "שק עם תחתית וקיפול", valve: "שק פייה" },
