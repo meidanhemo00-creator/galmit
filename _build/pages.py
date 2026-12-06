@@ -172,7 +172,7 @@ ORG = {
     "alternateName": ["חמו גלמית", "גלמית אריזות"],
     "url": SITE + "/",
     "logo": SITE + "/assets/brand/logo.png",
-    "image": SITE + "/assets/brand/og.jpg",
+    "image": SITE + "/assets/brand/og.jpg?v=2",
     "description": "ייצור, ייבוא ושיווק של אריזות לתעשייה: ביג בג, שקי פייה, שקי פוליפרופילן, שקי פחם וחוטי תפירה.",
     "telephone": "+972-8-6167890",
     "email": MAIL,
@@ -201,7 +201,7 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/brand/og.jpg">
+<meta property="og:image" content="{SITE}/assets/brand/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -449,7 +449,7 @@ def article_page(a, kind):
     if is_guide:
         ld.append({"@context": "https://schema.org", "@type": "Article", "headline": a['h1'], "description": a['desc'],
                    "inLanguage": "he", "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": SITE + path,
-                   "image": SITE + "/assets/brand/og.jpg", "author": {"@type": "Organization", "name": "חמו גלמית בע״מ", "url": SITE + "/"},
+                   "image": SITE + "/assets/brand/og.jpg?v=2", "author": {"@type": "Organization", "name": "חמו גלמית בע״מ", "url": SITE + "/"},
                    "publisher": {"@type": "Organization", "name": "חמו גלמית בע״מ", "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/logo.png"}}})
     else:
         ld.append({"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path, "url": SITE + path,
