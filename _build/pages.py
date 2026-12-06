@@ -15,7 +15,7 @@ from guides_more import MORE_GUIDES  # noqa: E402
 GUIDES = GUIDES + MORE_GUIDES
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '89'
+CSS_V = '90'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -206,7 +206,7 @@ def head(title, desc, path, extra_ld=None, robots='index, follow'):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c9dff0">
-<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/telaviv-brutalist-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/telaviv-modernist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=62">

@@ -505,3 +505,21 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 /* v2p: balanced line breaks everywhere, no lone word on the last line */
 h1, h2, h3, h4, .display, .hero__title, .hero__kicker, .hero__lead, .pg-lead, .pg-kicker, figcaption, summary, legend, .btn, .bags-grid figcaption, .bb-intro p, .range__lead, .contact__lead, .contact__form-title, .clients__title, .eyebrow { text-wrap: balance; }
 p, li, dd, td, th, label, .hint, .note, .help, .card span, .pg-article p, .pg-lead { text-wrap: balance; }
+
+/* v2q: clients stand out: sky band, colour logos on white cards, draggable strip */
+.clients { background: linear-gradient(180deg, #a9cdea 0%, #c9dff0 45%, #e4eef6 100%) !important; border-top: 0 !important; padding: clamp(56px, 8vw, 104px) 0 !important; }
+.clients__title { color: #2a1f18 !important; }
+.clients__list img, .clients__list li:hover img { filter: none !important; opacity: 1 !important; }
+.marquee { display: block; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; touch-action: pan-x pan-y; padding: 6px 0 10px; }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee.is-drag { cursor: grabbing; user-select: none; }
+.marquee:focus-visible { outline: 2px solid #2a1f18; outline-offset: 4px; border-radius: 18px; }
+.marquee__row { display: flex; width: max-content; }
+.marquee .clients__list { animation: none !important; gap: 16px !important; padding-inline-end: 16px !important; }
+.marquee .clients__list > li { flex: none; width: 200px; height: 112px !important; padding: 18px 22px !important; background: #fff; border-radius: 18px !important; box-shadow: 0 1px 2px rgba(42,31,24,.06), 0 8px 24px rgba(42,31,24,.07); display: grid; place-items: center; }
+.marquee .clients__list img { height: auto !important; max-height: 64px !important; max-width: 100% !important; width: auto; pointer-events: none; }
+@media (max-width: 759px) {
+  .marquee .clients__list > li { width: 150px; height: 88px !important; padding: 12px 14px !important; }
+  .marquee .clients__list img { max-height: 48px !important; }
+}
+.clients__hint { text-align: center; margin: 14px 0 0; font-size: .85rem; color: rgba(42,31,24,.7); }

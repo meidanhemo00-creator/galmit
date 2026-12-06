@@ -54,18 +54,64 @@
     o.observe(b);
   });
 
-  /* client logos: gentle endless marquee */
+  /* client logos: endless strip that moves on its own and can be dragged or swiped */
   const list = $('.clients__list');
   if (list) {
     const track = document.createElement('div');
     track.className = 'marquee';
+    track.dir = 'ltr';
+    track.tabIndex = 0;
+    track.setAttribute('role', 'region');
+    track.setAttribute('aria-label', 'לוגואים של לקוחות. אפשר לגרור או לגלול הצידה');
     list.parentNode.insertBefore(track, list);
-    track.appendChild(list);
+    const row = document.createElement('div');
+    row.className = 'marquee__row';
+    track.appendChild(row);
+    row.appendChild(list);
     const clone = list.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     $$('img', clone).forEach((i) => i.setAttribute('alt', ''));
-    track.appendChild(clone);
+    row.appendChild(clone);
     track.classList.add('is-on');
+    let paused = false, dragging = false, sx = 0, sl = 0, moved = 0, resume = 0;
+    const half = () => list.offsetWidth;
+    const wrapPos = () => {
+      const h = half();
+      if (h > 0) { if (track.scrollLeft >= h) track.scrollLeft -= h; else if (track.scrollLeft <= 0) track.scrollLeft += h; }
+    };
+    const hold = (ms) => { paused = true; clearTimeout(resume); resume = setTimeout(() => { paused = false; }, ms); };
+    track.scrollLeft = 1;
+    let last = performance.now();
+    const tick = (t) => {
+      const dt = Math.min(64, t - last); last = t;
+      if (!paused && !dragging) { track.scrollLeft += dt * 0.045; wrapPos(); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      dragging = true; moved = 0; sx = e.clientX; sl = track.scrollLeft;
+      track.setPointerCapture(e.pointerId); track.classList.add('is-drag');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      moved = Math.max(moved, Math.abs(e.clientX - sx));
+      track.scrollLeft = sl - (e.clientX - sx); wrapPos();
+    });
+    const end = () => { if (!dragging) return; dragging = false; track.classList.remove('is-drag'); hold(2500); };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('touchstart', () => hold(4000), { passive: true });
+    track.addEventListener('scroll', () => { if (paused) wrapPos(); }, { passive: true });
+    track.addEventListener('wheel', () => hold(2500), { passive: true });
+    track.addEventListener('mouseenter', () => { paused = true; clearTimeout(resume); });
+    track.addEventListener('mouseleave', () => { if (!dragging) hold(600); });
+    track.addEventListener('focusin', () => { paused = true; });
+    track.addEventListener('focusout', () => hold(600));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: e.key === 'ArrowRight' ? 160 : -160, behavior: 'smooth' }); hold(3000); }
+    });
   }
 
   /* products: walk through the range, from the big bag to the thread, until someone touches it */
