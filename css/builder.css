@@ -147,3 +147,5 @@
 .bb .tg input:disabled { opacity: 1; }
 .bb #qtyWarn.is-low { color: var(--bb-ink); font-weight: 700; }
 .bb .card b:only-child { padding: 4px 0; }
+.bb h1, .bb h2, .bb .card b, .bb-intro p { text-wrap: balance; }
+.bb p, .bb span, .bb li { text-wrap: balance; }

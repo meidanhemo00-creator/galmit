@@ -501,3 +501,7 @@ main .section-head, .section-head--split, .about__text, .faq__head, .contact__in
 
 /* v2o: clients line readable on light hero */
 .pg-clients { color: var(--ink); border-inline-start: 0; padding-inline-start: 0; margin-inline: auto; }
+
+/* v2p: balanced line breaks everywhere, no lone word on the last line */
+h1, h2, h3, h4, .display, .hero__title, .hero__kicker, .hero__lead, .pg-lead, .pg-kicker, figcaption, summary, legend, .btn, .bags-grid figcaption, .bb-intro p, .range__lead, .contact__lead, .contact__form-title, .clients__title, .eyebrow { text-wrap: balance; }
+p, li, dd, td, th, label, .hint, .note, .help, .card span, .pg-article p, .pg-lead { text-wrap: balance; }

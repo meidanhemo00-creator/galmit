@@ -15,7 +15,7 @@ from guides_more import MORE_GUIDES  # noqa: E402
 GUIDES = GUIDES + MORE_GUIDES
 
 SITE = 'https://www.galmit.co.il'
-CSS_V = '86'
+CSS_V = '88'
 TODAY = date.today().isoformat()
 PHONE_HREF = 'tel:+97286167890'
 PHONE = '08-6167890'
@@ -263,6 +263,7 @@ def foot():
     <p>האיורים להמחשה בלבד ואינם מפרט טכני.</p>
   </div>
 </footer>
+<script src="/js/typeset.js?v=1" defer></script>
 </body>
 </html>
 '''
